@@ -1,0 +1,163 @@
+name: refresh
+
+# The daily data refresh, fail-closed per file.
+#
+#  1. Each fetcher writes to a temp file and runs its own gate
+#     (scripts/refresh-data.js); a data file is replaced only if its gate passes.
+#  2. The full verification suite (live checks included) and the tests run on the
+#     refreshed files. A failed check stops the commit; an outside service that does
+#     not answer is a warning (scripts/verify-refresh.js).
+#  3. The changed files are scanned against the LEAK_DENYLIST secret. With no secret
+#     set, nothing is committed.
+#  4. ONLY the allowlisted data files are committed ("Data refresh YYYY-MM-DD",
+#     5 MB cap) and pushed with GITHUB_TOKEN. pages.yml deploys when this
+#     workflow completes, green or red (workflow_run), because a GITHUB_TOKEN push does not
+#     start other workflows.
+#
+# A failed gate keeps that file, the files that passed are still committed, and
+# then the run fails: red means "something is stale", not "nothing shipped".
+#
+# Scheduled runs happen only while the repository variable REFRESH_ENABLED is
+# 'true' (off until the owner switches it on). The freeze-log source is the
+# repository variable FREEZE_SOURCE: freeze-ledger (default; its newest tagged
+# release) or scan (the Blockscout + TronGrid event scan, kept as a manual fallback).
+# A manual run defaults to a dry run: every step runs on the refreshed files in the
+# runner's own checkout, except the commit and push.
+#
+# GitHub disables scheduled workflows after 60 days without repository
+# activity; check that this schedule is still enabled.
+
+on:
+  schedule:
+    # Twice a day, because GitHub starts scheduled jobs hours late and may drop one. A run
+    # that finds nothing new commits nothing. The SRPI history is rebuilt once it is 6 days old.
+    - cron: "17 10,22 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: do everything except commit and push"
+        type: boolean
+        default: true
+      history:
+        description: "Also rebuild the SRPI history (scheduled runs do this once it is 6 days old)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+# `shell: bash` runs steps as `bash --noprofile --norc -eo pipefail {0}`, so a
+# failing command inside a pipe into tee still fails its step.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  refresh:
+    if: github.event_name != 'schedule' || vars.REFRESH_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write # the only job in this repository that may push
+    env:
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && 'true' || 'false' }}
+      FREEZE_SOURCE: ${{ vars.FREEZE_SOURCE || 'freeze-ledger' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+
+      - name: Fetch and gate each data file
+        id: gate
+        env:
+          INPUT_HISTORY: ${{ inputs.history }}
+          GITHUB_TOKEN: ${{ github.token }} # raises the GitHub API limit for the freeze-ledger tag lookup
+        run: |
+          args=()
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ]; then
+            args+=(--history-if-due)
+          elif [ "$INPUT_HISTORY" != "true" ]; then
+            args+=(--skip history)
+          fi
+          echo "freeze-log source: $FREEZE_SOURCE · dry run: $DRY_RUN · args: ${args[*]:-none}"
+          set +e
+          node scripts/refresh-data.js "${args[@]}" 2>&1 | tee refresh.log
+          code=${PIPESTATUS[0]}
+          set -e
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" != "0" ]; then
+            echo "::warning::a data gate failed; that file was kept. The run fails after the files that passed are committed."
+          fi
+
+      - name: Verify (full suite, live checks included)
+        run: npm run verify:refresh
+
+      - name: Test
+        run: npm test
+
+      - name: List the changed data files
+        id: changed
+        run: |
+          allow='^data/(sdn-crypto|blacklist|srpi-history)\.json$'
+          all=$(git status --porcelain --untracked-files=all | cut -c4-)
+          outside=$(printf '%s\n' "$all" | grep -v '^$' | grep -Ev "$allow" || true)
+          if [ -n "$outside" ]; then
+            echo "::error::files outside the allowlist changed, so nothing is committed:"
+            printf '%s\n' "$outside"
+            exit 1
+          fi
+          files=$(printf '%s\n' "$all" | grep -E "$allow" | tr '\n' ' ' | sed 's/ *$//' || true)
+          echo "files=$files" >> "$GITHUB_OUTPUT"
+          echo "changed data files: ${files:-none}"
+
+      - name: Leak scan of the changed files
+        if: steps.changed.outputs.files != ''
+        env:
+          LEAK_DENYLIST: ${{ secrets.LEAK_DENYLIST }}
+          FILES: ${{ steps.changed.outputs.files }}
+        run: |
+          required=--required
+          if [ "$DRY_RUN" = "true" ]; then required=; fi
+          node scripts/leak-scan.js $required $FILES
+
+      - name: Commit and push the allowlisted data files
+        if: env.DRY_RUN != 'true' && steps.changed.outputs.files != ''
+        env:
+          FILES: ${{ steps.changed.outputs.files }}
+        run: |
+          total=$(du -cb $FILES | tail -1 | cut -f1)
+          if [ "$total" -gt 5242880 ]; then
+            echo "::error::the changed data files total $total bytes, over the 5 MB cap; nothing is committed."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- $FILES
+          git commit -m "Data refresh $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Upload the run summary
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: refresh-summary-${{ github.run_id }}
+          path: |
+            refresh.log
+            .staging/refresh-summary.json
+          include-hidden-files: true # .staging is a hidden folder
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Fail the run if a data gate failed
+        if: steps.gate.outputs.code != '0'
+        run: |
+          echo "::error::a data gate failed; that file was kept and any files that passed were committed. See refresh.log in the run summary artifact."
+          exit 1

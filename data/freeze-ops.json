@@ -1,0 +1,18 @@
+{
+  "_comment": "Curated ASSESSED attribution layer for freeze bursts detected by scripts/lib/freezeops-core.js. THE BURSTS THEMSELVES DO NOT LIVE HERE — they are derived from data/blacklist.json at build time and can never be hand-typed. This file only answers 'which publicly announced action does this window correspond to?', and only where a primary announcement exists. Bursts whose OFAC linkage is visible in the SDN join are attributed OBSERVED by the core without any entry here; adding one for such a burst is redundant. Every entry MUST carry an announcement_url to a primary source (Tether press release, T3 Financial Crime Unit statement, DOJ/Europol/NCA release, court filing), a confidence, a basis stating why the window and the action correspond, and an alternative hypothesis. `addresses` is how many of the burst's freezes the announcement accounts for, and the page states it against the burst's total. scripts/build.js throws if a window inside the log matches no detected burst, so an attribution can never invent the event it claims to explain; a window that has aged out of the log is ignored. An empty attributions array is the correct honest state until each claim is sourced — unattributed bursts render as unattributed.",
+  "as_of": "2026-12-22",
+  "method_note": "Attribution requires a public announcement whose scope, timing and chain profile match the detected window. Temporal coincidence alone is not sufficient basis: Tether executes freezes on its own cadence and a burst may reflect internal batching rather than a distinct external action. Where the correspondence cannot be established from a primary source, the burst stays unattributed.",
+  "attributions": [
+    {
+      "window_start": "2026-10-29",
+      "window_end": "2026-10-29",
+      "operation": "the Binance hack of 29 October",
+      "org": "Tether",
+      "addresses": 12,
+      "announcement_url": "https://tether.io/news/tether-froze-more-than-3-7-billion-in-illicit-assets-in-2026-from-north-koreas-binance-hack-to-irans-sanctioned-wallets/",
+      "confidence": "high for the 12 addresses, none claimed for the rest of the burst",
+      "basis": "Tether says it froze about $1.7 billion in USDT connected to the hack, most of it within 30 minutes. The log shows 12 freezes between 21:01 and 22:06 UTC on 29 October. Read on 22 December 2026, those 12 addresses held 1.76 billion USDT.",
+      "alternative": "Tether has not published the addresses, so one or more of the 12 may be unrelated. Some of the freezes on the next day may also belong to the hack."
+    }
+  ]
+}

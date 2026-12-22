@@ -1,0 +1,9 @@
+{
+  "version": "0.13.0",
+  "name": "Stablecoin Monitor",
+  "slug": "stablecoin-intel",
+  "canonical_url": "https://stablecoin-intel.jakepercy.com/",
+  "author": "Jake Percy",
+  "brief_issue": "01",
+  "description": "Open-source blockchain intelligence on sanctions enforcement, issuer freeze actions, ransomware, and the stablecoin settlement rail. Every figure derived from primary sources and re-derived by a public verification suite."
+}

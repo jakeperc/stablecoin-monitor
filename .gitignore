@@ -1,0 +1,16 @@
+# Build output: npm run build regenerates it; Pages builds it in CI.
+dist/
+node_modules/
+# Local tool settings and scratch
+.claude/
+*.log
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
+
+# Candidates and temp files written by the data fetchers (never committed)
+.staging/
+# Temp files from local runs and checks
+*.tmp
+/tmp/

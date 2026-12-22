@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#20242c" />
+  <meta name="description" content="Live monitor of US stablecoins: Tether’s wallet freezes, OFAC sanctions, coin prices and reserves, and the rules on the way. Every figure comes from public records and shows its date." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2320242c'/><path d='M7 25V17h4v8zM14 25V7h4v18zM21 25v-6h4v6z' fill='%236ea8ff'/><path d='M14 25v-5h4v5z' fill='%23ffb340'/></svg>" />
+  <meta property="og:title" content="Stablecoin Monitor" />
+  <meta property="og:description" content="Tether’s wallet freezes, OFAC sanctions, stablecoin prices, reserves and US rules, from public records." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://stablecoin-intel.jakepercy.com/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Stablecoin Monitor" />
+  <meta name="twitter:description" content="Wallet freezes, sanctions, prices, reserves and rules for US stablecoins." />
+  <link rel="canonical" href="https://stablecoin-intel.jakepercy.com/" />
+  <!-- Plain-text description for AI readers; written by scripts/build.js from scripts/lib/llms-render.js. -->
+  <link rel="alternate" type="text/markdown" href="llms.txt" title="llms.txt" />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preconnect" href="https://api.coingecko.com" crossorigin />
+  <link rel="preconnect" href="https://www.federalregister.gov" crossorigin />
+  <title>Stablecoin Monitor</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Stablecoin Monitor",
+    "url": "https://stablecoin-intel.jakepercy.com/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "description": "Open-source blockchain intelligence on sanctions enforcement and illicit finance. Includes freeze-action detection over the Tether AddedBlackList log, OFAC SDN screening, threat-actor case studies, and the Stablecoin Regime Pressure Index (SRPI) — a reproducible 0–100 composite. Every published figure is derived from primary sources and re-derived by a public verification suite.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": {
+      "@type": "Person",
+      "name": "Jake Percy",
+      "url": "https://jakepercy.com/",
+      "sameAs": ["https://www.linkedin.com/in/jacobtpercy/"]
+    }
+  }
+  </script>
+  <!-- DATA_INJECT -->
+  <!-- React/ReactDOM are pinned to an EXACT version, not the @18 range, because the
+       integrity hash is computed against one specific file. Under `react@18` unpkg
+       resolves to whatever the newest 18.x is; the day that ships a new patch the hash
+       stops matching, SRI blocks the script, and the page renders as a blank #root.
+       Pinning is what makes the hash safe to state. To upgrade: change the version,
+       re-download both files, recompute `openssl dgst -sha384 -binary | openssl base64 -A`,
+       and update both integrity values in the same commit. -->
+  <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"
+    integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z"
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"
+    integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1"
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- NOSCRIPT_INJECT -->
+  <div id="root"></div>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

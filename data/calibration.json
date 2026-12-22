@@ -1,0 +1,65 @@
+{
+  "_comment": "Public calibration ledger — stablecoin / regulatory regime forecasts. Inaugural entries authored 2026-06-08 at property launch, derived from the property's own data pillars (Regulatory Clock, Reserves & Risk, Sanctions Tempo). Entries are never revised once logged; a correction or clarification is appended to its entry as a dated note under `corrections`. Add entries here; update status + outcome + brier when resolved. Brier scoring: (p − outcome)² where outcome = 1 if claim resolves YES, 0 if NO. Perfect score = 0; coin-flip = 0.25.",
+  "as_of": "2026-07-27",
+  "open": [
+    {
+      "id": "F-2026-MKT-01",
+      "class": "regime",
+      "claim": "USDT retains ≥50% of total stablecoin market-cap share through calendar year 2026",
+      "p": 78,
+      "p_note": "USDT has held 55–65% market-cap dominance since 2021 despite USDC growth, TerraUSD collapse, and BUSD exit. Network effects, institutional-settlement infrastructure, and reserve scale create durable advantages. USDC growth is real but from a lower base.",
+      "basis": "Live CoinGecko market-cap data as of property launch: USDT ≈ $150B, USDC ≈ $60B, total stablecoin ≈ $240B → USDT share ≈ 63%. Sustained 30-day drop below 50% would require ~$26B in USDT redemptions with no offsetting circulation growth.",
+      "source": "Reserves & Risk tab · CoinGecko /simple/price",
+      "logged": "2026-06-08",
+      "review": "2026-12-31",
+      "falsifies_if": "USDT market-cap share (by CoinGecko reported market cap) drops below 50% of total stablecoin market cap for 30 consecutive days before 2026-12-31",
+      "corrections": [
+        {
+          "date": "2026-12-07",
+          "kind": "clarification",
+          "text": "The probability note describes market-cap share only. It is not an assessment of any issuer; the forecast is scored solely on the CoinGecko share test under \"Falsifies if\". The claim and probability are unchanged."
+        }
+      ]
+    },
+    {
+      "id": "F-2026-ENF-01",
+      "class": "regime",
+      "claim": "OFAC designates at least one stablecoin-issuer address or stablecoin-specific exchange / OTC desk under the CYBER program before 2026-12-31",
+      "p": 45,
+      "p_note": "The 24-month Federal Register crypto-action trend is accelerating; SUEX (2021) and Garantex (2022) established exchange-level CYBER designations as a tool. The GENIUS Act compliance framework creates new enforcement surface. But a stablecoin-issuer-level target is a meaningful step-change from past practice.",
+      "basis": "Sanctions Tempo tab: growing crypto-action count in 90d and 24mo windows. Spotlight Cases: SUEX (first exchange, 2021) and Garantex (2022) establish the instrument. GENIUS Act compliance obligations may create a new class of enforcement targets by 2026-Q3.",
+      "source": "Sanctions Tempo tab · Spotlight Cases tab · FR API /digital currency query",
+      "logged": "2026-06-08",
+      "review": "2026-12-31",
+      "falsifies_if": "No OFAC Federal Register action in 2026 specifically designating a stablecoin-issuer address, stablecoin-specific exchange, or stablecoin-denominated infrastructure under the CYBER program"
+    }
+  ],
+  "resolved": [
+    {
+      "id": "F-2026-REG-01",
+      "class": "regime",
+      "claim": "Primary federal regulator publishes final GENIUS Act prudential standards (reserve composition, redemption requirements) with an effective date on or before the one-year statutory anniversary — 2026-07-18",
+      "p": 30,
+      "p_note": "Major prudential rulemakings routinely exceed statutory deadlines; Dodd-Frank precedent suggests 18–24 months. A Notice of Proposed Rulemaking by the anniversary is plausible; a final, effective rule is not.",
+      "basis": "GENIUS Act (S.1582) enacted 2025-07-18. Section 4 sets a 12-month deadline for implementing rules by Treasury, OCC, and Federal Reserve. Historical base rate: major bank prudential rules take 18+ months from statutory mandate to final effectiveness.",
+      "source": "Regulatory Clock tab · congress.gov S.1582",
+      "logged": "2026-06-08",
+      "review": "2026-07-31",
+      "falsifies_if": "OCC, Federal Reserve, or Treasury publishes a final rule establishing stablecoin issuer prudential standards with a stated effective date ≤ 2026-07-18",
+      "outcome": false,
+      "resolved_on": "2026-07-27",
+      "brier": 0.09,
+      "notes": "NO. The statutory anniversary passed 2026-07-18 with the entire GENIUS implementation docket still at the proposed-rule stage — OCC (2026-03-02), Treasury state-regime principles (2026-04-03), FDIC (2026-04-10), NCUA (2026-05-18), plus AML/CIP proposals through 2026-07-09. A Federal Register query for final rules (type=RULE) mentioning \"payment stablecoin\" since enactment returns two documents, neither of which is a prudential standard for stablecoin issuers (IRS tipped-occupations rule; the CFTC/SEC crypto-asset securities-law rule). No final rule, therefore no qualifying effective date. The forecast's reasoning — NPRMs yes, final effective rule no — is exactly what occurred.",
+      "resolution_source": "federalregister.gov API · conditions[type]=RULE, term=\"payment stablecoin\", publication_date≥2025-07-18 (verified 2026-07-27)",
+      "corrections": [
+        {
+          "date": "2026-12-07",
+          "kind": "correction",
+          "text": "The basis logged with this entry cites Section 4 for the 12-month rulemaking deadline. The deadline is in Section 13 of the GENIUS Act (Pub. L. 119-27). The claim, probability, outcome and score are unchanged."
+        }
+      ]
+    }
+  ],
+  "running_brier": 0.09,
+  "running_n": 1
+}

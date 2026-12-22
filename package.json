@@ -1,0 +1,28 @@
+{
+  "name": "stablecoin-intel",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Stablecoin Monitor — stablecoin-intel.jakepercy.com",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "_comment:data": "npm run data is the gated pipeline (scripts/refresh-data.js): each fetcher writes to .staging/, runs its own gate, and replaces its file in data/ only if the gate passes. A failed gate keeps the old file and exits 1 after the others ran. The freeze log comes from freeze-ledger's newest tagged release by default; FREEZE_SOURCE=scan switches it to the Blockscout + TronGrid event scan, kept as a manual fallback. The 20-second settle pause between that scan and the CoinGecko-backed reconstruction, and the one before the drift check, live in refresh-data.js; they are load-bearing.",
+    "data": "node scripts/refresh-data.js",
+    "data:dry-run": "node scripts/refresh-data.js --dry-run",
+    "data:sdn": "node scripts/refresh-data.js --only sdn",
+    "data:blacklist": "node scripts/refresh-data.js --only freezes",
+    "data:freezes": "node scripts/fetch-freezes.js",
+    "reconcile:freezes": "node scripts/reconcile-freezes.js",
+    "data:history": "node scripts/refresh-data.js --only history",
+    "verify": "node scripts/verify-live-sources.js && node scripts/verify-phase1.js && node scripts/verify-spotlight.js && node scripts/verify-sdn.js && node scripts/verify-history.js && node scripts/verify-freezeops.js",
+    "verify:refresh": "node scripts/verify-refresh.js",
+    "verify:live-sources": "node scripts/verify-live-sources.js",
+    "verify:llms": "node scripts/verify-llms.js",
+    "refresh": "npm run data && npm run build",
+    "lint:neutral": "node scripts/lint-neutral.js",
+    "test": "npm run build && npm run verify:llms && npm run lint:neutral && npm run test:unit",
+    "test:unit": "node scripts/test/run.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.21.0"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "_comment": "Curated LEGISLATIVE milestones for the US stablecoin regime. Re-verified 2026-12-22 against primary sources: both bills against the Congress.gov record, the Treasury, OCC and FDIC rules against the Federal Register. The CLARITY vote was checked against the Senate roll-call record on 2026-12-01. The RULEMAKING docket (agency proposed/final rules + live comment-deadline countdowns) is fetched at view time from the Federal Register API and is NOT in this file.",
+  "as_of": "2026-12-22",
+  "verification_tier": "Confirmed: both bills from Congress.gov, the CLARITY vote from the US Senate record, and the final rules from the Federal Register. Live docket deadlines are fetched separately.",
+  "milestones": [
+    {
+      "id": "genius",
+      "title": "GENIUS Act",
+      "full": "Guiding and Establishing National Innovation for U.S. Stablecoins Act",
+      "kind": "Federal law",
+      "status": "Enacted",
+      "status_tone": "ok",
+      "key_date": "2025-07-18",
+      "key_date_label": "Signed into law",
+      "countdown_to": "2027-01-18",
+      "countdown_label": "Statutory effective date",
+      "ref": "S.1582 · 119th Congress",
+      "source_url": "https://www.congress.gov/bill/119th-congress/senate-bill/1582",
+      "note": "The federal framework for companies that issue payment stablecoins. It takes effect on 18 January 2027, 18 months after it was signed. Regulators were due to finish their rules by 18 July 2026 and missed that date. Three have since been published. A Treasury interim final rule of 30 September 2026 (FR Doc. 2026-19966) sets out how state regimes are reviewed. The OCC’s rule of 23 October 2026 (FR Doc. 2026-21706) and the FDIC’s of 14 December 2026 (FR Doc. 2026-25361) set requirements for the issuers they supervise, and both take effect the same day as the law."
+    },
+    {
+      "id": "clarity",
+      "title": "CLARITY Act",
+      "full": "Digital Asset Market Clarity Act",
+      "kind": "Bill — in Senate",
+      "status": "Cloture failed",
+      "status_tone": "warn",
+      "key_date": "2026-09-15",
+      "key_date_label": "Motion-to-proceed cloture failed, 49–50",
+      "ref": "H.R.3633 · 119th Congress",
+      "source_url": "https://www.senate.gov/legislative/LIS/floor_activity/09_15_2026_Senate_Floor.htm",
+      "source_label": "US Senate floor record →",
+      "note": "A bill to divide oversight of crypto markets between the CFTC and the SEC. The House passed it 294–134 on 17 July 2025. On 15 September 2026 a Senate vote to open debate failed, 49–50 (Record Vote 234), and a motion to reconsider was entered. Congress.gov shows no later action as of 22 December 2026. It is not law, and it expires if it is not enacted before this Congress ends on 3 January 2027."
+    }
+  ]
+}

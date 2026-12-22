@@ -1,0 +1,44 @@
+# {{NAME}}
+
+> {{SUMMARY}} {{CAVEAT}}
+
+**What it shows.** A dashboard by Jake Percy. Its views cover Tether's USDT freeze actions on Ethereum and Tron, OFAC sanctions notices, case files on designated actors, an address check, stablecoin pegs and reserves, and the pending US stablecoin rules. The page draws everything with JavaScript, so a reader that runs no scripts gets a short summary, this file and the pages under Methodology.
+
+**Links.** Views are hash addresses, {{SITE}}#id, with the ids in the Views links. A section is #id/section, a case file is #case/id and an address check is #screen/address. The bare address and an unknown hash open the Overview; #spotlight opens the case files inside Sanctions.
+
+**How to read it.** The headline figure is SRPI, the Stablecoin Regime Pressure Index, on the Overview, where the page calls it the pressure score. The SRPI page: "SRPI is a single 0-100 reading of how much pressure the US stablecoin regime is under at a glance", and "higher means more regulatory and market pressure on the stablecoin system". Bands: {{BANDS}}. SRPI is the weighted mean, rounded, of whichever of its {{INPUT_COUNT}} inputs have data: OFAC enforcement tempo {{W_TEMPO}} (recent OFAC Federal Register documents against a longer baseline), peg-stability stress {{W_PEG}} (the largest USDT or USDC deviation from $1.00), regulatory proximity {{W_REG}} (how near the next rulemaking decision or milestone is) and Tether blacklist velocity {{W_BLACKLIST}} (USDT addresses added to the blacklist against an annual baseline). A missing regulatory-proximity or blacklist input, or a build-time snapshot input past its stale limit, is dropped and the other weights renormalize. SRPI is withheld if the tempo or peg input is down. The Method view separates three kinds of statement: observed (measured from the record and repeatable), reported (a named source said it, not confirmed here) and assessed (the author's own judgment, "always given with how sure we are, another possible reading and what would change our mind").
+
+**Do not conclude.** SRPI's weights are "a starting choice, not a calibrated one". The "90-day history" line in the Method view is a reconstruction under the older two-input v0 formula, apart from points a visitor's own browser records live; the page says "do not compare a v0 point directly to a v1 point without accounting for the marked transition on the chart". The freeze log covers Tether USDT on Ethereum and Tron and counts additions only: "Absence from it does not mean not frozen: older freezes, other chains, and removals are all outside the log." The Freezes view calls a burst "an observation about the shape of the freeze log, not an attribution", and offers another reading: "Bursts may reflect the issuer's own batching cadence rather than distinct external actions". On the address check: "A no-match here is not a clearance, and nothing on this page is a compliance determination or a substitute for licensed screening." Reserve composition is issuer-attested; the SRPI page says "they are not presented as live or independently audited here". The Method view lists what the property will not claim, including that "we never assert that two addresses share an owner". On AI it says: "AI assists collection, classification and drafting. It does not produce any published figure." The Regime Brief states "Not investment, legal, or compliance advice."
+
+**Data and freshness.** There is no API and no server process. The live figures are fetched by the visitor's browser from public APIs, so no file here carries today's SRPI, pegs or docket countdowns. Live in the browser: CoinGecko prices and market caps for {{STABLES}} (on page load and every {{EVERY_PEGS}}); Federal Register OFAC document counts and the stablecoin rulemaking docket (same cycle); Congress.gov latest actions on the {{BILLS}} acts (at most every {{EVERY_CONGRESS}}); TronGrid AddedBlackList events on Tron over {{TRON_DAYS}} days (at most every {{EVERY_TRON}}; Tron only, not an SRPI input); and address lookups when a case file or the address check is opened. Build-time snapshots do not refresh in the browser. Each carries its own as-of date and changes only when the author rebuilds and redeploys: the two-chain freeze log, the OFAC SDN crypto extract, reserve attestations, case files, the SRPI history, the regulatory milestones and the calibration ledger. The SRPI blacklist input is a snapshot too, so the live reading carries the freeze-log date for that input.
+
+{{CURRENT_STATE}}
+
+**Author.** Jake Percy. The page footer links his LinkedIn profile; his contact details are in the file linked under Related.
+
+## Views
+
+- [Overview]({{SITE}}#overview): freezes, reach, sanctions notices, pegs and rule dates in turn, then the SRPI reading and its {{INPUT_COUNT}} measures
+- [Freezes]({{SITE}}#enforce): each day's USDT freezes on Ethereum and Tron, the bursts in them, and OFAC-listed addresses by program family and chain
+- [Sanctions]({{SITE}}#sanctions): OFAC Federal Register documents by month, those that mention digital currency, and the overlap with the freeze log
+- [Reserves]({{SITE}}#reserves): live peg and market cap for {{STABLE_COUNT}} stablecoins; issuer-attested reserves
+- [Rules]({{SITE}}#regulatory): {{BILLS}} act status and the rulemaking docket with comment countdowns
+- [Case files]({{SITE}}#spotlight): OFAC-designated actors, their listed addresses (a sample where an entry has many) and the live on-chain state of each
+- [Address check]({{SITE}}#screen): checks a pasted {{SCREEN_CHAINS}} address against the SDN snapshot, the freeze log and live issuer freeze state
+- [Method]({{SITE}}#method): kinds of statement, what the site will not claim, AI use, the score, the checks and the forecasts
+
+## Data
+
+- [screening.json]({{SITE}}data/screening.json): the only data file served as a file. Keys: version, generated_at (the build time, not a data date), sdn {as_of, source, addresses[] of {a, chain, matches[]}}, freeze_log {as_of, window_days, chains, note, events[] of {a, chain, date}}, xref. Here a is an address and chain is evm, tron, btc, xmr or other. Its dates are sdn.as_of and freeze_log.as_of; the note reads "AddedBlackList only - removals not tracked".
+- [Page HTML]({{SITE}}): most other snapshots, including the SRPI series as srpi_history, are inline in the page's HTML as one JSON object, window.__DATA__ (not a published API)
+
+## Methodology
+
+- [SRPI methodology]({{SITE}}srpi/): the formula, inputs, limitations and change log; readable without JavaScript
+- [Calibration Ledger]({{SITE}}calibration/): forecasts with falsifiers and Brier scoring, inline as window.__CALIBRATION__; their probabilities "reflect the analyst's view at the logged date"; only the page's fixed text renders without JavaScript
+- [The Regime Brief]({{SITE}}brief/): a quarterly read as static HTML: SRPI walkthrough, enforcement chronology, reserves, regulatory clock; readable without JavaScript
+
+## Related
+
+- [{{NAME}}]({{SITE}}): the dashboard
+- [Jake Percy](https://jakepercy.com/llms.txt): the author and his other dashboards

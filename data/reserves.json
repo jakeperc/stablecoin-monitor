@@ -1,0 +1,198 @@
+{
+  "_comment": "Reserve composition is ATTESTED (monthly or quarterly), not live. USDT, USDC and USDP figures are taken from the reports linked below and each breakdown adds up to that report's total. Prices and market caps shown beside these on the page are live (CoinGecko). Update an issuer only against a newer primary disclosure and move its as_of with the evidence: a date never moves without new data.",
+  "verification_tier": "USDT checked against its BDO report for 30 September 2026, USDC against its examination report for 30 November 2026, and USDP against its KPMG report for 30 November 2026, all on 2026-12-22. USDe describes its backing in its documentation, read the same day. These are point-in-time issuer disclosures (attestation or assurance reports), not live balances and not audits.",
+  "issuers": [
+    {
+      "sym": "USDT",
+      "issuer": "Tether",
+      "auditor": "BDO (ISAE 3000 assurance)",
+      "attestation": "Q3 2026",
+      "as_of": "2026-09-30",
+      "source_url": "https://assets.ctfassets.net/vyse88cgwfbl/7nQYtcoP9GxIUFSyro2dGK/8d0521470b9e99c8c0831019cabea4ee/ISAE_3000R_-_Opinion_Tether_International_Financial_Figure_30-09-2026.pdf",
+      "model": "Mostly US Treasury bills, plus reverse repo, gold, secured loans and Bitcoin.",
+      "headline": [
+        {
+          "k": "US Treasury bills",
+          "v": "$122.84B",
+          "note": "64% of $191.45B assets"
+        },
+        {
+          "k": "Reverse repo",
+          "v": "$16.70B",
+          "note": "overnight and term"
+        },
+        {
+          "k": "Gold",
+          "v": "$19.08B",
+          "note": "physical"
+        },
+        {
+          "k": "Bitcoin",
+          "v": "$8.37B"
+        },
+        {
+          "k": "Assets above liabilities",
+          "v": "$7.95B",
+          "note": "30 September 2026"
+        }
+      ],
+      "composition": {
+        "total_label": "$191.45B attested assets",
+        "parts": [
+          {
+            "k": "US Treasury bills",
+            "usd": 122.84,
+            "color": "#6ea8ff"
+          },
+          {
+            "k": "Reverse repo",
+            "usd": 16.696,
+            "color": "#35588f"
+          },
+          {
+            "k": "Gold",
+            "usd": 19.085,
+            "color": "#ffb340"
+          },
+          {
+            "k": "Secured loans",
+            "usd": 14.175,
+            "color": "#bf9bff"
+          },
+          {
+            "k": "Bitcoin",
+            "usd": 8.367,
+            "color": "#d98a1f"
+          },
+          {
+            "k": "Shares, other investments and cash",
+            "usd": 10.288,
+            "color": "#7d8798"
+          }
+        ]
+      },
+      "note": "Total assets $191.45B against liabilities of $183.50B (BDO report, 30 September 2026)."
+    },
+    {
+      "sym": "USDC",
+      "issuer": "Circle",
+      "auditor": "Big Four accounting firm (monthly, AICPA standards)",
+      "attestation": "November 2026",
+      "as_of": "2026-11-30",
+      "source_url": "https://6778953.fs1.hubspotusercontent-na1.net/hubfs/6778953/USDCAttestationReports/2026/2026%20USDC_Examination%20Report%20November%2026.pdf",
+      "model": "Overnight repo backed by US Treasuries, short-dated US Treasuries and cash at banks. Most of it sits in the Circle Reserve Fund, a government money market fund managed by BlackRock.",
+      "headline": [
+        {
+          "k": "Treasury-backed repo",
+          "v": "$36.35B",
+          "note": "53% of $68.10B reserves"
+        },
+        {
+          "k": "US Treasuries",
+          "v": "$21.09B"
+        },
+        {
+          "k": "Cash",
+          "v": "$9.90B",
+          "note": "banks and fund"
+        },
+        {
+          "k": "In the Circle Reserve Fund",
+          "v": "$56.47B"
+        }
+      ],
+      "note": "Reserves of $68.10B against 68.02B USDC in circulation (examination report, 30 November 2026).",
+      "composition": {
+        "total_label": "$68.10B attested reserves",
+        "parts": [
+          {
+            "k": "Treasury-backed repo",
+            "usd": 36.353,
+            "color": "#35588f"
+          },
+          {
+            "k": "US Treasuries",
+            "usd": 21.089,
+            "color": "#6ea8ff"
+          },
+          {
+            "k": "Cash",
+            "usd": 9.904,
+            "color": "#cfd6e2"
+          },
+          {
+            "k": "Settlements in transit",
+            "usd": 0.752,
+            "color": "#7d8798"
+          }
+        ]
+      }
+    },
+    {
+      "sym": "USDP",
+      "issuer": "Paxos",
+      "auditor": "KPMG (monthly, AICPA standards)",
+      "attestation": "November 2026",
+      "as_of": "2026-11-30",
+      "source_url": "https://framerusercontent.com/assets/VxDuqOd6jBMsdZGIdRv1rP3Hqss.pdf",
+      "model": "Overnight repo backed by US government debt, and cash at banks. Paxos became a national trust bank on 12 December 2025 and is supervised by the OCC.",
+      "headline": [
+        {
+          "k": "Repo",
+          "v": "$11.70M",
+          "note": "52% of $22.32M assets"
+        },
+        {
+          "k": "Cash",
+          "v": "$10.62M"
+        },
+        {
+          "k": "Regulator",
+          "v": "OCC",
+          "note": "since 12 December 2025"
+        }
+      ],
+      "note": "Redemption assets of $22.32M against 22.28M USDP minted (KPMG report, 30 November 2026).",
+      "composition": {
+        "total_label": "$22.32M attested assets",
+        "parts": [
+          {
+            "k": "Overnight repo",
+            "usd": 0.011703,
+            "color": "#35588f"
+          },
+          {
+            "k": "Cash",
+            "usd": 0.01062,
+            "color": "#cfd6e2"
+          }
+        ]
+      }
+    },
+    {
+      "sym": "USDe",
+      "issuer": "Ethena",
+      "auditor": "Custodian attestations (monthly)",
+      "attestation": "Monthly",
+      "as_of": "monthly",
+      "source_url": "https://docs.ethena.fi/resources/custodian-attestations",
+      "model": "A synthetic dollar, not backed by dollars in a bank. It holds crypto and offsets the price risk with short futures positions, alongside lending, short-dated government debt and other stablecoins.",
+      "flag": "A different kind of risk from the reserve-backed coins: funding rates and exchange counterparties, not banks and Treasuries.",
+      "headline": [
+        {
+          "k": "Backing",
+          "v": "Hedged crypto positions"
+        },
+        {
+          "k": "Also holds",
+          "v": "Loans, government debt, stablecoins"
+        },
+        {
+          "k": "Main risks",
+          "v": "Funding rates, counterparties"
+        }
+      ],
+      "note": "Included for contrast. USDe is built differently from the reserve-backed coins."
+    }
+  ]
+}

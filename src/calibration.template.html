@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#20242c" />
+  <meta name="description" content="Stablecoin and regulation forecasts by Jake Percy, each with a stated probability, a test that would prove it wrong, and a score." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://stablecoin-intel.jakepercy.com/calibration/" />
+  <title>Forecasts, Stablecoin Monitor</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <!-- CALIBRATION_INJECT -->
+  <style>
+    .fc { border-top: 1px solid var(--line); padding: 24px 0; }
+    .fc h3 { max-width: 60ch; color: var(--tx); }
+    .fc p { margin: 10px 0 0; }
+    .chance { display: flex; align-items: center; gap: 16px; margin-top: 16px; }
+    .chance b { font-size: 30px; font-weight: 600; color: var(--tx); line-height: 1; }
+    .chance i { flex: 1; height: 12px; background: var(--off); }
+    .chance i span { display: block; height: 100%; background: var(--blue); }
+    .total { display: flex; gap: 48px; margin: 16px 0; }
+    .total b { display: block; font-size: 40px; font-weight: 600; color: var(--tx); line-height: 1.2; }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <a href="../">Back to the monitor</a>
+    <h1>Calibration Ledger: forecasts, kept on the record</h1>
+    <p class="meta-line">Version {{VERSION}}, built {{BUILT}}</p>
+    <p style="margin-top:20px">
+      Each entry is a claim about US stablecoins, written down before its end date with a probability and
+      a test that would prove it wrong. Outcomes are scored with the Brier rule:
+      <strong>(probability − outcome)²</strong>, where the outcome is 1 if it happened and 0 if it did not.
+      A score of 0 is perfect and 0.25 is a coin flip, so lower is better.
+    </p>
+    <p>
+      Probabilities reflect the analyst's view at the logged date; they are not revised
+      retroactively. A correction or clarification is added beside the original text as a dated note.
+      A forecast cannot be added after its resolution date. The first entries were written on 8 June 2026,
+      and some name views by the titles they had then.
+    </p>
+    <h2>Open forecasts</h2>
+    <div id="fc-open-container"></div>
+    <h2>Resolved forecasts</h2>
+    <div id="fc-resolved-container"></div>
+    <h2>Running score</h2>
+    <div id="fc-score-container"></div>
+    <p>If a test turns out to be ambiguous, the notes explain the judgment call. Scores are computed from the stated probability and the outcome, with no smoothing.</p>
+    <p><a href="../">Back to the monitor</a></p>
+  </div>
+  <script>
+  (function () {
+    var cal = window.__CALIBRATION__;
+    if (!cal) return;
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function day(s) {
+      return new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+    // Dated notes appended to an entry after it was logged. The original text above
+    // them is never edited.
+    function notes(f) {
+      return (f.corrections || []).map(function (c) {
+        return '<p><strong>' + (c.kind === 'clarification' ? 'Clarification' : 'Correction') + ', ' + day(c.date) + ':</strong> ' + esc(c.text) + '</p>';
+      }).join('');
+    }
+    function card(f) {
+      var open = f.outcome == null;
+      var left = Math.ceil((new Date(f.review + 'T00:00:00Z') - new Date()) / 86400000);
+      var when = open
+        ? 'Written ' + day(f.logged) + '. ' + (left > 0 ? 'Ends ' + day(f.review) + ', in ' + left + (left === 1 ? ' day.' : ' days.') : 'Ended ' + day(f.review) + ' and is awaiting a result.')
+        : 'Written ' + day(f.logged) + '. ' + (f.outcome ? 'It happened.' : 'It did not happen.') + ' Scored ' + (f.brier != null ? f.brier : 'not yet') + (f.resolved_on ? ' on ' + day(f.resolved_on) : '') + '.';
+      return '<article class="fc"><h3>' + esc(f.claim) + '</h3>' +
+        '<div class="chance"><b>' + f.p + '%</b><i><span style="width:' + f.p + '%"></span></i></div>' +
+        '<p class="meta-line">' + when + '</p>' +
+        '<p><strong>Why this number:</strong> ' + esc(f.p_note) + '</p>' +
+        '<p><strong>Basis:</strong> ' + esc(f.basis) + '</p>' +
+        '<p><strong>Proved wrong if:</strong> ' + esc(f.falsifies_if) + '</p>' +
+        (f.notes ? '<p><strong>Result:</strong> ' + esc(f.notes) + '</p>' : '') + notes(f) +
+        '<p class="meta-line">Source at the time: ' + esc(f.source) + '</p></article>';
+    }
+    function fill(id, list, none) {
+      document.getElementById(id).innerHTML = list && list.length ? list.map(card).join('') : '<p>' + none + '</p>';
+    }
+    fill('fc-open-container', cal.open, 'No open forecasts.');
+    fill('fc-resolved-container', cal.resolved, 'No forecasts resolved yet.');
+    var n = cal.running_n || 0;
+    document.getElementById('fc-score-container').innerHTML =
+      '<div class="total"><div><b>' + (n && cal.running_brier != null ? cal.running_brier : 'None yet') + '</b>average score</div><div><b>' + n + '</b>resolved</div></div><p>' +
+      (n < 8
+        ? 'Insufficient N (&lt;8 resolutions) to compute meaningful per-category bias or adjust priors. In plain terms: too few results to say how good these forecasts are.'
+        : 'Average across ' + n + ' resolved forecasts. A coin flip scores 0.25.') + '</p>';
+  })();
+  </script>
+</body>
+</html>

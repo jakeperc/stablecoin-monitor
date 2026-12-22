@@ -1,0 +1,7 @@
+[
+  {
+    "file": "data/calibration.json",
+    "contains": "despite USDC growth",
+    "reason": "Append-only forecast ledger: this probability note was logged on 2026-06-08 and is never edited. A dated clarification (2026-12-07) beside it says it describes market-cap share only and is not an assessment of any issuer."
+  }
+]

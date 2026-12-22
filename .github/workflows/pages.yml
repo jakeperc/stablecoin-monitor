@@ -1,0 +1,75 @@
+name: pages
+
+# Build the site and publish it to GitHub Pages when code or data changes on
+# main, and after every completed data refresh (success or failure). The refresh pushes its data
+# commit with GITHUB_TOKEN, and pushes made with that token do not start other
+# workflows, so the push trigger alone never sees refreshed data.
+#
+# Nothing deploys until `npm test` passes on the commit being published: a push
+# to main that fails it leaves the live site as it is.
+#
+# A refresh in which one gate failed still commits the files that passed and then
+# ends red, so a failed refresh deploys too: the files that passed go live, and
+# when nothing was committed this redeploys main unchanged. A cancelled or
+# timed-out refresh does not deploy.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "data/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/pages.yml"
+  workflow_run:
+    workflows: [refresh]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # deploy after a refresh that finished, green or red (see the header)
+    if: github.event_name != 'workflow_run' || contains(fromJSON('["success","failure"]'), github.event.workflow_run.conclusion)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      # on workflow_run this checks out the newest commit on main, which is the
+      # refresh's data commit
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      # build + llms.txt gate + offline unit tests
+      - run: npm test
+      # the artifact that ships: a fresh build of the tested commit, for the domain root
+      - run: npm run build
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

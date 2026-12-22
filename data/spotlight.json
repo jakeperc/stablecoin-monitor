@@ -1,0 +1,165 @@
+{
+  "_comment": "Case files. Every address is taken from the primary OFAC record: the SDN search (sanctionssearch.ofac.treas.gov), an OFAC recent-actions page or a press release. Bitcoin cases verified 2026-06-07; the two Tron cases added 2026-07-29. Re-checked 2026-12-22: Central Bank of Iran listing dates against the OFAC recent-actions pages of 2026-04-24 and 2026-07-14, the destruction of the USDT against the token contract's DestroyedBlackFunds events, and the ISIS-K sample wallets against TronGrid. Balances are looked up live by the page and never written in the prose, because they change. An address may carry its own \"listed\" date when it was added after the case's main date or before it. Text marked as press reporting has not been checked against the court docket.",
+  "as_of": "2026-12-22",
+  "cases": [
+    {
+      "id": "cbi-iran",
+      "actor": "Central Bank of Iran",
+      "entities": "Bank Markazi Jomhouri Islami Iran",
+      "program": "IRAN · IFSR · IRGC · SDGT",
+      "designated": "2026-07-14",
+      "first": "A central bank’s USDT, frozen and then destroyed",
+      "summary": "The US sanctioned Iran’s central bank under Executive Order 13224 on 20 September 2019, for supporting the IRGC-Qods Force and Hizballah. In 2026 OFAC tied six Tron addresses to it: two on 24 April, the day after Tether froze them, and four on 14 July. On 17 December Tether destroyed the USDT in all six, 474,308,844 in total. Minutes later an address that block explorers label as Tether’s treasury sent the same amount to a new address, and no one has said publicly who controls it. The six addresses are the subject of a US lawsuit by people who hold terrorism judgments against Iran. Press reports say the court entered a default judgment on 20 October and on 23 November let the US Marshals liquidate the tokens. We have not seen those two orders ourselves.",
+      "source_url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=4632",
+      "source_label": "OFAC SDN #4632",
+      "addresses": [
+        {
+          "chain": "tron",
+          "address": "TNiq9AXBp9EjUqhDhrwrfvAA8U3GUQZH81",
+          "listed": "2026-04-24"
+        },
+        {
+          "chain": "tron",
+          "address": "TTiDLWE6fZK8okMJv6ijg42yrH6W2pjSr9",
+          "listed": "2026-04-24"
+        },
+        {
+          "chain": "tron",
+          "address": "TAhwhFv3JpK39Nc2m8W5LPCcoTisutiRfp",
+          "listed": "2026-07-14"
+        },
+        {
+          "chain": "tron",
+          "address": "TJdgB1k6ot3f2nLuZug6D8eD3HavTmzmSK",
+          "listed": "2026-07-14"
+        },
+        {
+          "chain": "tron",
+          "address": "TXGHxdYbGy574z5hBu4LNzq9NzjZQ9bhUf",
+          "listed": "2026-07-14"
+        },
+        {
+          "chain": "tron",
+          "address": "TFQbqaNbmq2xsVor2NbufLkYZvxFC9wC7k",
+          "listed": "2026-07-14"
+        }
+      ],
+      "sources": [
+        {
+          "label": "OFAC action of 24 April 2026",
+          "url": "https://ofac.treasury.gov/recent-actions/20260424"
+        },
+        {
+          "label": "OFAC action of 14 July 2026",
+          "url": "https://ofac.treasury.gov/recent-actions/20260714"
+        },
+        {
+          "label": "Largest of the six destruction events, on Tron",
+          "url": "https://tronscan.org/#/transaction/5c5373cd39a3ccd12a04b11baeeb420e031017083fbf3075de9abf1cc6589584"
+        },
+        {
+          "label": "The same amount sent to a new address, on Tron",
+          "url": "https://tronscan.org/#/transaction/d340e8d4e4f555e9626efd9175e13053f9182531175546bb3c79d85078cdb9da"
+        },
+        {
+          "label": "Press report on the court orders",
+          "url": "https://www.financialmarkets.com/article/tether-destroyed-474-million-of-usdt-held-by-irans-central-bank-after-a-us-court"
+        }
+      ]
+    },
+    {
+      "id": "isis-k",
+      "actor": "ISIS-K",
+      "entities": "ISIL Khorasan",
+      "program": "FTO · SDGT",
+      "designated": "2026-07-01",
+      "first": "134 crypto identifiers listed in a single action",
+      "summary": "On 1 July 2026 OFAC added 134 crypto identifiers to the ISIL Khorasan entry: 131 Tron addresses and 3 Monero addresses. Tether froze USDT on the Tron addresses. The five sampled here first received USDT on 24 February 2026, about four months before they were listed. Three of them made four or fewer USDT transfers, and the other two made about 50 each. Between them they received about 162,000 USDT, small beside the Central Bank of Iran case. No issuer can freeze the three Monero addresses, so this one action shows both what a freeze reaches and what it does not.",
+      "source_url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=18647",
+      "source_label": "OFAC SDN #18647",
+      "address_total": 134,
+      "address_note": "The SDN entry carries 131 TRON addresses plus 3 Monero addresses. Five TRON addresses are shown here as a verifiable sample, each confirmed to resolve on-chain; the full set is on the linked OFAC record.",
+      "addresses": [
+        {
+          "chain": "tron",
+          "address": "TUoixKFaWVsHxGWgnYyMzpkrT22YqU7VvH"
+        },
+        {
+          "chain": "tron",
+          "address": "TBtRqkiFzyuwe8nSAGQghxygAfwAF5eERq"
+        },
+        {
+          "chain": "tron",
+          "address": "TTs7KRq39547ruAsxb9brAPuTLy7h3U6H1"
+        },
+        {
+          "chain": "tron",
+          "address": "TVttWTHTCU9kULP51m9BaHpmCW8H1BJJNQ"
+        },
+        {
+          "chain": "tron",
+          "address": "TCqKhk7MpPnGH3UfygE1TRzUo92a5tuVy6"
+        }
+      ]
+    },
+    {
+      "id": "samsam",
+      "actor": "SamSam — Iran exchangers",
+      "entities": "Ali Khorashadizadeh · Mohammad Ghorbaniyan",
+      "program": "Cyber-enabled activity · Iran",
+      "designated": "2018-11-28",
+      "first": "OFAC's first-ever digital-currency address designation",
+      "summary": "Two Iran-based exchangers who converted SamSam ransomware proceeds from bitcoin into Iranian rial. Their designation was the first time OFAC attached specific cryptocurrency addresses to an SDN listing — the template every crypto designation has followed since. More than 7,000 transactions flowed through the two listed addresses.",
+      "source_url": "https://home.treasury.gov/news/press-releases/sm556",
+      "source_label": "OFAC press release sm556",
+      "addresses": [
+        {
+          "chain": "btc",
+          "address": "149w62rY42aZBox8fGcmqNsXUzSStKeq8C"
+        },
+        {
+          "chain": "btc",
+          "address": "1AjZPMsnmpdK2Rv9KQNfMurTXinscVro9V"
+        }
+      ]
+    },
+    {
+      "id": "suex",
+      "actor": "SUEX OTC",
+      "entities": "SUEX OTC, S.R.O.",
+      "program": "CYBER2",
+      "designated": "2021-09-21",
+      "first": "First cryptocurrency exchange sanctioned by OFAC",
+      "summary": "A Russia-based OTC broker that cashed out proceeds for at least eight ransomware variants; Treasury found over 40% of its known transaction history traced to illicit actors. The first exchange OFAC designated — marking the shift from sanctioning individuals to sanctioning the cash-out infrastructure itself.",
+      "source_url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=33151",
+      "source_label": "OFAC SDN #33151",
+      "addresses": [
+        {
+          "chain": "btc",
+          "address": "12HQDsicffSBaYdJ6BhnE22sfjTESmmzKx"
+        },
+        {
+          "chain": "btc",
+          "address": "bc1qdt3gml5z5n50y5hm04u2yjdphefkm0fl2zdj68"
+        }
+      ]
+    },
+    {
+      "id": "garantex",
+      "actor": "Garantex",
+      "entities": "Garantex Europe OU",
+      "program": "CYBER4 · RUSSIA-EO14024",
+      "designated": "2022-04-05",
+      "summary": "A Moscow-operated, Estonian-registered exchange that processed more than $100M tied to illicit actors — including ~$6M from Conti ransomware and ~$2.6M from the Hydra darknet market. Designated alongside Hydra in 2022; Garantex and its successor infrastructure have remained a focus of Russia-linked sanctions-evasion enforcement.",
+      "source_url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36025",
+      "source_label": "OFAC SDN #36025",
+      "addresses": [
+        {
+          "chain": "btc",
+          "address": "3Lpoy53K625zVeE47ZasiG5jGkAxJ27kh1"
+        }
+      ],
+      "first": "Exchange sanctioned alongside the Hydra market"
+    }
+  ]
+}

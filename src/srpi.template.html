@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Methodology for the Stablecoin Regime Pressure Index (SRPI) — a 0–100 composite stress index by Jake Percy. Full formula, inputs, sources, and honesty commitments." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://stablecoin-intel.jakepercy.com/srpi/" />
+  <title>Pressure score formula, Stablecoin Monitor</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="doc">
+    <a href="../">Back to the monitor</a>
+
+    <h1>The pressure score: Stablecoin Regime Pressure Index (SRPI)</h1>
+    <div class="meta-line">Version {{VERSION}}, built {{BUILT}}</div>
+
+    <div class="callout">
+      <strong>v1.2 — 4 inputs; a stale snapshot is excluded, not counted.</strong>
+      All four inputs are computed from keyless public sources: enforcement tempo and peg stress fetched
+      live at view time; regulatory proximity from the live rulemaking docket and the curated legislative
+      milestones; and Tether blacklist velocity from a build-time snapshot of on-chain freeze events
+      (freeze-ledger's open index by default, a direct chain scan as fallback). A missing optional input, or a build-time snapshot past
+      its stale limit, is dropped and the remaining weights renormalized — the index degrades visibly rather
+      than showing a stale number. This page always reflects what is actually computed, not an aspirational
+      design.
+    </div>
+
+    <div class="callout">
+      <strong>Change log — v1.1 → v1.2, effective 2026-12-01.</strong>
+      A build-time snapshot input past its stale limit is now <em>excluded</em> from the score, and the
+      remaining weights renormalize exactly as they do for a missing input. Through v1.1 such a snapshot still
+      counted and was only labelled with its date. Two inputs are covered: the freeze log behind blacklist
+      velocity (stale after {{FREEZE_LOG_STALE_DAYS}} days) and the curated regulatory milestones when they are
+      the regulatory input on their own, with no rulemaking docket loaded (stale after
+      {{REGULATORY_STALE_DAYS}} days). The reading's label names each excluded input with its as-of date.
+      Live readings restored from your browser's cache still count and keep their own date. Per the
+      no-back-revision rule this applies <strong>forward only</strong> — readings stamped v1.1 stand as they
+      were scored.
+    </div>
+
+    <div class="callout">
+      <strong>Change log — v1 → v1.1, effective 2026-07-29.</strong>
+      The Tether blacklist-velocity input counted <em>Ethereum</em> USDT freezes only at v1. Measured against the
+      full freeze surface, that was <strong>15.8%</strong> of events: Tron carries roughly half of USDT supply
+      (~$90B vs ~$92B on Ethereum) and 3,613 of the 4,289 blacklist additions in the trailing year. The July 2026
+      ISIS-K and Central-Bank-of-Iran designations were executed <em>entirely</em> on Tron. Counting one chain made
+      the driver read <em>below</em> baseline (40 vs 55.6 → score 36) while the chain holding the other half of
+      supply ran well <em>above</em> it (421 vs 298 → score 70). v1.1 counts both chains; on the transition date the
+      combined driver reads 461 vs 352.5 → score 65, moving the composite by about +4 points.
+      Per the no-back-revision rule this applies <strong>forward only</strong> — points published before
+      2026-07-29 stand as they were scored under v1, and the transition is marked on the chart.
+    </div>
+
+    <h2>What SRPI measures</h2>
+    <p>
+      SRPI is a single 0–100 reading of how much <em>pressure</em> the US stablecoin regime is under at a
+      glance — combining sanctions-enforcement intensity, stablecoin peg stability, regulatory proximity, and
+      on-chain Tether blacklist velocity. It is not a price prediction or a safety rating of any issuer. It is
+      a composite stress gauge, in the spirit of a misery-index or financial-conditions index: higher means
+      more regulatory and market pressure on the stablecoin system.
+    </p>
+    <p>Banding: <strong>0–29</strong> low pressure · <strong>30–59</strong> moderate · <strong>60–79</strong> elevated · <strong>80–100</strong> high.</p>
+
+    <h2>The formula (v1.2)</h2>
+    <pre>SRPI = round( Σ wᵢ·scoreᵢ / Σ wᵢ )   over the inputs that have data
+    weights:  tempo 0.30 · peg 0.30 · regProximity 0.25 · blacklist 0.15
+    A missing OPTIONAL input (reg / blacklist) is dropped and the remaining weights
+    renormalize. SRPI is withheld (“—”) only if tempo OR peg — the live spine — is down.
+    A build-time snapshot input past its stale limit is excluded the same way (v1.2):
+    the freeze log after {{FREEZE_LOG_STALE_DAYS}} days; the curated milestones after {{REGULATORY_STALE_DAYS}} days,
+    when no rulemaking docket is loaded. The label names each one with its as-of date.
+
+tempoScore = clamp( 50 · (count90 / baseline90), 0, 100 )
+    count90      = OFAC documents published in the Federal Register, trailing 90 days
+    baseline90   = (OFAC FR documents, trailing 730 days) · 90 / 730
+    → at the 2-year baseline rate, tempoScore = 50; at 2× the baseline, 100.
+
+pegScore   = clamp( 100 · (maxDevBps / 50), 0, 100 )
+    maxDevBps    = max( |price − $1.00| ) across USDT and USDC, in basis points
+    → a 50 bps (0.50%) deviation on a systemic stablecoin reads 100.
+
+regScore   = round( 100 · 2^(−dMin / 45) )
+    dMin         = days to the soonest upcoming decision across open FR comment
+                   deadlines and curated milestone dates (45-day half-life)
+    → a deadline ~6 weeks out reads ~50; one a week out reads ~90+.
+
+blacklistScore = clamp( 50 · (added30 / baseline30), 0, 100 )
+    added30      = USDT addresses added to Tether's on-chain blacklist, trailing 30 days,
+                   summed across Ethereum + Tron   (v1.1; v1 counted Ethereum only)
+    baseline30   = (USDT blacklist additions, both chains, trailing 365 days) · 30 / 365
+    → at the annual baseline rate, blacklistScore = 50; at 2× the baseline, 100.</pre>
+    <p>
+      Every constant above is fixed and published here so the score is reproducible from the displayed inputs.
+      The weights are a starting choice (see Limitations). When the index moved from v0 (2 inputs) to v1
+      (4 inputs), the change was <em>shown on the chart</em>: a dashed line for reconstructed v0 points, dots for
+      points recorded live. It was never retrofitted across history.
+    </p>
+
+    <h2>Inputs &amp; sources</h2>
+    <table>
+      <thead><tr><th>Input</th><th>Definition</th><th>Source (keyless)</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>OFAC enforcement tempo</strong></td>
+          <td>Trailing-90-day count of OFAC documents in the Federal Register, normalized to a 2-year baseline.</td>
+          <td><code>federalregister.gov/api/v1</code></td>
+          <td><span class="pill live">live</span></td>
+        </tr>
+        <tr>
+          <td><strong>Peg-stability stress</strong></td>
+          <td>Largest deviation from $1.00 across USDT and USDC, in basis points.</td>
+          <td><code>api.coingecko.com</code></td>
+          <td><span class="pill live">live</span></td>
+        </tr>
+        <tr>
+          <td><strong>Regulatory proximity</strong></td>
+          <td>Days-to-decision on the soonest open stablecoin-regime rulemaking / milestone, decayed (45-day half-life). Uses the same dates as the <a href="../#regulatory">Rules</a> view.</td>
+          <td><code>federalregister.gov/api/v1</code></td>
+          <td><span class="pill live">live</span></td>
+        </tr>
+        <tr>
+          <td><strong>Tether blacklist velocity</strong></td>
+          <td>USDT addresses added to Tether's on-chain blacklist per 30 days, vs. a 365-day baseline. Ethereum + Tron since v1.1 (2026-07-29); Ethereum only before that.</td>
+          <td><code>github.com/jakeperc/freeze-ledger</code> tagged release, an open nightly index of on-chain freeze events, used only when its own verification and coverage checks pass (fallback: <code>eth.blockscout.com</code> + <code>api.trongrid.io</code> event scans) · build-time snapshot; this build's snapshot: {{FREEZE_LOG_SOURCE}}</td>
+          <td><span class="pill pending">snapshot</span> counted while within its {{FREEZE_LOG_STALE_DAYS}}-day stale limit</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="meta-line">
+      Scope note: the enforcement-tempo input counts OFAC actions <em>published in the Federal Register</em>.
+      SDN-list designations issued only by press release are not all captured.
+    </p>
+
+    <h2>Honesty commitments</h2>
+    <ul>
+      <li><strong>No back-revision.</strong> Once a daily SRPI score is recorded, it is never silently changed. Version transitions are <em>annotated</em>, not retrofitted: v0 points are a dashed line on the chart and live points are dots, and the v1→v1.1 widening of input #4 (2026-07-29) applies forward only and is logged above with the numbers it moved. The v1.1→v1.2 exclusion of stale snapshot inputs (2026-12-01) likewise applies forward only.</li>
+      <li><strong>The sparkline is real, and re-derivable.</strong> Points from your first visit onward are recorded live, one genuine score per day. Earlier points are <em>reconstructed</em> from primary sources — daily USDT/USDC prices (CoinGecko) and date-bounded OFAC Federal Register counts — using the exact published v0 formula. Every reconstructed point stores the primary-source inputs it was computed from, so a verification probe re-derives <em>all</em> of them from those inputs exactly, with no tolerance, and separately re-fetches the live sources for a spread of sampled days to confirm they still agree. The writer and the probe share one implementation of the formula, so they cannot drift apart. Reconstructed points use the v0 formula and are drawn as a dashed line; live points are drawn as dots. Nothing is interpolated or invented.</li>
+      <li><strong>Live inputs are fetched at view time.</strong> No hardcoded “last known” values. If a source is down, the affected input — and SRPI itself — degrades visibly rather than showing a stale number as current.</li>
+      <li><strong>Reported vs. confirmed.</strong> Reserve-composition figures elsewhere on this property are attestation summaries (“Reported”), dated and linked to the primary source; they are not presented as live or independently audited here.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>v0 (2-input) points predate the regulatory-proximity and blacklist-velocity inputs; do not compare a v0 point directly to a v1 point without accounting for the marked transition on the chart.</li>
+      <li>The weights (0.30 / 0.30 / 0.25 / 0.15) are a starting choice, not a calibrated one. Weights may be revised; any change will be versioned and dated here.</li>
+      <li>Blacklist velocity is a <em>build-time</em> snapshot (refreshed each rebuild, not live at view time); since v1.2 it is excluded from the score once it is more than {{FREEZE_LOG_STALE_DAYS}} days past its as-of date. Since v1.1 it covers <strong>Ethereum + Tron USDT</strong>, which together hold the large majority of USDT supply. Freezes on the remaining chains (Solana, TON, Avalanche and others) are still uncounted, as are Tether's freezes of non-USDT tokens.</li>
+      <li>Reconstructed history uses CoinGecko <em>00:00&nbsp;UTC daily</em> peg marks, not the intraday max the live peg reading uses; the two methods can differ by a basis point or two on a given day. The current UTC day is excluded from the reconstruction until its 00:00 mark settles, so the most recent reconstructed point is yesterday.</li>
+      <li>CoinGecko occasionally re-states its own past daily marks by a basis point or two on its refresh cycle. Reconstructed points are <strong>not</strong> re-written when that happens — each point keeps the inputs it was actually built from, which is what makes it permanently re-derivable. A re-run of the reconstruction can therefore differ from the stored series by a point on a given day; the verification probe reports that drift explicitly rather than hiding it inside a tolerance.</li>
+      <li>The enforcement-tempo baseline is a simple 2-year average; it does not yet adjust for known seasonality in OFAC publishing.</li>
+      <li>The <a href="../#screen">address check</a> is separate and is not an SRPI input: its SDN layer is a point-in-time snapshot of OFAC's list and its freeze log shares the same trailing-365-day Ethereum + Tron window as blacklist velocity. Current freeze state there is checked live against the USDT contract; a no-match on the snapshot layers is a scoping statement, never a clearance.</li>
+    </ul>
+
+    <p><a href="../">Back to the monitor</a></p>
+  </div>
+</body>
+</html>

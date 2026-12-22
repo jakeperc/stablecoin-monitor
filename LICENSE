@@ -1,0 +1,39 @@
+This repository carries two licenses.
+
+CODE (everything except data/ and the written text below): MIT License
+
+Copyright (c) 2026 Jake Percy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+DATA AND WRITTEN TEXT (data/, and the written text: the prose the site
+publishes, including its pages, the Regime Brief and llms.txt, and the
+documentation in this repository): Creative Commons Attribution 4.0
+International (CC BY 4.0)
+
+You may share and adapt the data and text for any purpose, including
+commercially, provided you give appropriate credit ("Percy, J. Stablecoin
+Monitor, https://stablecoin-intel.jakepercy.com/"), link to the license, and
+indicate if changes were made. Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The data is derived from public blockchains, public government records and
+other public sources named in each file. Where a file is derived from another
+openly licensed dataset, that dataset's own terms and credit apply as well.
+Assessments are the author's reading of those records and are provided without
+warranty of any kind. Nothing here is investment, legal or compliance advice.

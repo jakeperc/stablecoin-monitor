@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#20242c" />
+  <meta name="description" content="The Regime Brief — a quarterly read on the US stablecoin regime: enforcement chronology, reserves snapshot, and an SRPI walkthrough. Published research by Jake Percy." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://stablecoin-intel.jakepercy.com/brief/" />
+  <meta property="og:title" content="The Regime Brief — Issue {{ISSUE}}" />
+  <meta property="og:description" content="Quarterly read on the US stablecoin regime: enforcement chronology, reserves snapshot, SRPI walkthrough." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://stablecoin-intel.jakepercy.com/brief/" />
+  <title>The Regime Brief · Issue {{ISSUE}} — Stablecoin Monitor</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
+  <style>
+    /* ============================================================
+     * The Regime Brief — self-contained document styles.
+     *
+     * Deliberately NOT importing ../css/styles.css: that sheet is the
+     * dashboard's dark-only skin, and this document has a
+     * second life as a printed PDF. Everything here is expressed through
+     * tokens that the @media print block re-declares, so one document serves
+     * a dark screen read and a paper-ground print without either being
+     * a degraded version of the other.
+     * ============================================================ */
+
+    :root {
+      --bg:        #20242c;
+      --bg-2:      #292e38;
+      --surface:   #292e38;
+      --rule:      #414856;
+      --rule-soft: #343a46;
+      --text-hi:   #f1f3f6;
+      --text:      #d7dce4;
+      --text-mid:  #b6bdc9;
+      --text-dim:  #b6bdc9;
+      --accent:    #6ea8ff;
+      --ok:        #6ea8ff;
+      --warn:      #ffb340;
+      --alert:     #f0556b;
+      --tron:      #26a17b;
+      --eth:       #2775ca;
+      --sans: "IBM Plex Sans", system-ui, sans-serif;
+      --mono: "IBM Plex Sans", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-size: 15px; line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .doc { max-width: 820px; margin: 0 auto; padding: 0 24px 96px; }
+
+    /* ── toolbar (screen only) ─────────────────────────────── */
+    .toolbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 0; margin-bottom: 8px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono); font-size: 13.5px;
+    }
+    .toolbar a { color: var(--text-dim); text-decoration: none; }
+    .toolbar a:hover { color: var(--text); }
+    .print-btn {
+      font-family: var(--mono); font-size: 13.5px; font-weight: 600;
+      padding: 7px 14px; border-radius: 6px; cursor: pointer;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 34%, transparent);
+      color: var(--accent);
+    }
+    .print-btn:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+    /* ── cover ─────────────────────────────────────────────── */
+    .cover { padding: 40px 0 28px; border-bottom: 1px solid var(--rule); margin-bottom: 34px; }
+    .cover-rule { height: 3px; width: 64px; background: var(--accent); border-radius: 2px; margin-bottom: 22px; }
+    .kicker {
+      font-family: var(--mono); font-size: 13.5px; font-weight: 600;
+        color: var(--text-dim); margin-bottom: 10px;
+    }
+    .cover h1 {
+      font-size: 42px; line-height: 1.05; letter-spacing: -.03em;
+      color: var(--text-hi); font-weight: 700; margin-bottom: 8px;
+    }
+    .cover-sub { font-family: var(--mono); font-size: 15px; color: var(--accent); margin-bottom: 18px; }
+    .cover-lede { font-size: 16px; color: var(--text); max-width: 62ch; margin-bottom: 24px; }
+    .cover-meta { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 28px; }
+    .cover-meta > div { border-top: 1px solid var(--rule); padding-top: 8px; }
+    .cover-meta dt {
+      font-family: var(--mono); font-size: 13.5px; 
+       color: var(--text-dim); margin-bottom: 3px;
+    }
+    .cover-meta dd { font-family: var(--mono); font-size: 13.5px; color: var(--text-hi); }
+
+    /* ── sections ──────────────────────────────────────────── */
+    .sec { margin-bottom: 46px; }
+    .sec h2 {
+      font-size: 13px;   color: var(--text-hi);
+      font-family: var(--mono); font-weight: 700;
+      padding-bottom: 9px; border-bottom: 1px solid var(--rule); margin-bottom: 18px;
+    }
+    .sec h3 {
+      font-size: 13.5px;  
+      font-family: var(--mono); color: var(--text-mid); font-weight: 600; margin: 28px 0 10px;
+    }
+    .sec p { margin-bottom: 14px; max-width: 68ch; }
+    .sec ul { margin: 0 0 14px 20px; }
+    .sec li { margin-bottom: 7px; }
+    strong { color: var(--text-hi); font-weight: 600; }
+    em { font-style: italic; }
+    code { font-family: var(--mono); font-size: .88em; color: var(--accent); word-break: break-word; }
+    .mono { font-family: var(--mono); }
+    .muted { color: var(--text-dim); }
+    .small { font-size: 13px; }
+    .nowrap { white-space: nowrap; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); }
+    .stamp {
+      font-family: var(--mono); font-size: 13.5px; color: var(--text-dim);
+       margin-bottom: 14px;
+    }
+
+    /* ── callouts ──────────────────────────────────────────── */
+    .callout {
+      border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+      background: color-mix(in srgb, var(--accent) 7%, transparent);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px;
+    }
+    .callout.warn {
+      border-color: color-mix(in srgb, var(--warn) 26%, transparent);
+      background: color-mix(in srgb, var(--warn) 7%, transparent);
+      border-left-color: var(--warn);
+    }
+    .caveat { font-size: 13px; color: var(--text-dim); border-top: 1px solid var(--rule); padding-top: 12px; }
+    .watch { list-style: none; margin-left: 0 !important; }
+    .watch li {
+      font-size: 14px; padding: 8px 0 8px 14px;
+      border-left: 2px solid color-mix(in srgb, var(--accent) 40%, transparent); margin-bottom: 6px;
+    }
+
+    /* ── tables ────────────────────────────────────────────── */
+    .tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 8px 0 14px; }
+    .tbl th {
+      text-align: left; font-family: var(--mono); font-size: 13.5px; font-weight: 600;
+        color: var(--text-dim);
+      padding: 8px 10px; border-bottom: 1px solid var(--rule);
+    }
+    .tbl th.num { text-align: right; }
+    .tbl td { padding: 9px 10px; border-bottom: 1px solid var(--rule-soft); vertical-align: top; }
+    .tbl tr.hl td { background: color-mix(in srgb, var(--warn) 9%, transparent); }
+    .tbl.narrow { max-width: 320px; }
+    .glance td:first-child { color: var(--text); }
+    .first { font-size: 13.5px; color: var(--accent); font-family: var(--mono); margin-top: 3px; }
+
+    /* ── charts ────────────────────────────────────────────── */
+    .chart { margin: 18px 0 20px; }
+    .chart svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 13.5px; color: var(--text-dim); margin-top: 8px; line-height: 1.55; }
+    .grid     { stroke: var(--rule); stroke-width: .5; }
+    .ax       { font-family: var(--mono); font-size: 13.5px; fill: var(--text-dim); }
+    .ax.pk    { fill: var(--warn); font-weight: 700; }
+    .line     { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+    .area     { fill: var(--accent); fill-opacity: .10; }
+    .dot      { fill: var(--accent); }
+    .meanline { stroke: var(--text-mid); stroke-width: .8; stroke-dasharray: 3 3; opacity: .75; }
+    .bd-low   { fill: var(--ok);     fill-opacity: .055; }
+    .bd-mod   { fill: var(--warn);   fill-opacity: .045; }
+    .bd-high  { fill: var(--alert);  fill-opacity: .05; }
+    .bd-sev   { fill: var(--alert);  fill-opacity: .09; }
+    .bar-tron { fill: var(--tron); }
+    .bar-eth  { fill: var(--eth); }
+    .key {
+      display: inline-block; width: 8px; height: 8px; border-radius: 2px;
+      margin-right: 5px; vertical-align: baseline; background: var(--text-mid);
+    }
+    .k-tron  { background: var(--tron); }
+    .k-eth   { background: var(--eth); }
+    .k-alert { background: var(--alert); }
+    .k-mute  { background: var(--text-dim); }
+
+    /* ── public/private split ──────────────────────────────── */
+    .split-viz { margin: 14px 0 16px; }
+    .split-bar {
+      display: flex; height: 12px; border-radius: 6px; overflow: hidden;
+      background: color-mix(in srgb, var(--text-dim) 30%, transparent);
+    }
+    .split-matched { background: var(--alert); height: 100%; }
+    .split-legend {
+      display: flex; gap: 22px; flex-wrap: wrap; margin-top: 9px;
+      font-family: var(--mono); font-size: 13.5px; color: var(--text-mid);
+    }
+
+    /* ── reserves ──────────────────────────────────────────── */
+    .res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .res-card {
+      border: 1px solid var(--rule); background: var(--surface);
+      border-radius: 8px; padding: 15px 16px; font-size: 13.5px;
+    }
+    .res-card.flagged { border-color: color-mix(in srgb, var(--warn) 32%, transparent); }
+    .res-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .res-head strong { font-size: 15px; }
+    .tag {
+      margin-left: auto; font-family: var(--mono); font-size: 13.5px; padding: 2px 7px;
+      border-radius: 4px; border: 1px solid var(--rule); color: var(--text-dim); white-space: nowrap;
+    }
+    .tag.t-ok   { color: var(--ok);   border-color: color-mix(in srgb, var(--ok) 34%, transparent); }
+    .tag.t-warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 34%, transparent); }
+    .res-model { font-size: 13px; margin-bottom: 10px !important; }
+    .flag {
+      font-size: 13.5px; color: var(--warn); line-height: 1.5;
+      background: color-mix(in srgb, var(--warn) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--warn) 24%, transparent);
+      border-radius: 6px; padding: 7px 9px; margin-bottom: 10px;
+    }
+    .res-figs { display: grid; gap: 4px; margin-bottom: 11px; font-size: 13.5px; }
+    .res-figs > div { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .res-figs dt { color: var(--text-mid); }
+    .res-figs dd { color: var(--text-hi); text-align: right; white-space: nowrap; }
+    .comp-bar { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin-bottom: 7px; }
+    .comp-legend {
+      display: flex; flex-wrap: wrap; gap: 4px 12px;
+      font-family: var(--mono); font-size: 13.5px; color: var(--text-mid);
+    }
+    .res-foot { font-family: var(--mono); font-size: 13.5px; border-top: 1px solid var(--rule); padding-top: 8px; margin-top: 10px; }
+
+    /* ── milestones ────────────────────────────────────────── */
+    .ms { border: 1px solid var(--rule); background: var(--surface); border-radius: 8px; padding: 15px 17px; margin-bottom: 13px; }
+    .ms-head { display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; margin-bottom: 4px; }
+    .ms-head strong { font-size: 15px; }
+    .ms-full { font-size: 13.5px; margin-bottom: 11px; }
+    .ms-dates { display: flex; gap: 30px; flex-wrap: wrap; margin-bottom: 11px; }
+    .ms-dates dt { font-family: var(--mono); font-size: 13.5px;   color: var(--text-dim); }
+    .ms-dates dd { font-size: 13px; color: var(--text-hi); margin-top: 2px; }
+    .ms p { font-size: 13.5px; margin-bottom: 0 !important; }
+
+    /* ── calibration ───────────────────────────────────────── */
+    .brier { display: flex; gap: 14px; margin: 14px 0 6px; flex-wrap: wrap; }
+    .brier-n {
+      flex: 1; min-width: 120px; border: 1px solid var(--rule); background: var(--surface);
+      border-radius: 8px; padding: 13px 15px; text-align: center;
+    }
+    .brier-n span { display: block; font-family: var(--mono); font-size: 26px; font-weight: 600; color: var(--text-hi); }
+    .brier-n label {
+      display: block; font-family: var(--mono); font-size: 13.5px; 
+       color: var(--text-dim); margin-top: 4px;
+    }
+    .fc { border: 1px solid var(--rule); background: var(--surface); border-radius: 8px; padding: 14px 16px; margin-bottom: 11px; }
+    .fc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 7px; }
+    .fc-p { font-family: var(--mono); font-size: 19px; font-weight: 600; color: var(--accent); }
+    .fc-claim { font-size: 14px; color: var(--text-hi); margin-bottom: 8px; }
+    .fc-falsify {
+      font-size: 13.5px; color: var(--text-mid); line-height: 1.55;
+      border-left: 2px solid color-mix(in srgb, var(--alert) 40%, transparent);
+      padding-left: 10px; margin-bottom: 8px;
+    }
+
+    .doc-foot {
+      margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--rule);
+      font-family: var(--mono); font-size: 13.5px; display: flex;
+      justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .formula {
+      font-family: var(--mono); font-size: 13.5px; line-height: 1.6; color: var(--text-hi);
+      background: var(--bg-2); border: 1px solid var(--rule); border-radius: 8px;
+      padding: 14px 16px; overflow-x: auto; white-space: pre; margin-bottom: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .cover h1 { font-size: 32px; }
+      .cover-meta, .res-grid { grid-template-columns: 1fr; }
+      .doc { padding: 0 16px 72px; }
+      body { font-size: 14.5px; }
+    }
+
+    /* ============================================================
+     * PRINT — the document's other half.
+     *
+     * The screen skin is an ink ground; printed, that would empty a toner
+     * cartridge to produce grey text on grey. So print re-declares the tokens
+     * onto paper rather than trying to "invert" the dark theme: black on
+     * white, hairline rules, and chart fills opaque enough to survive a
+     * greyscale printer. Page-break rules keep cards, table rows, and figures
+     * from being sliced across a sheet.
+     * ============================================================ */
+    @page {
+      size: A4;
+      margin: 18mm 16mm 20mm;
+    }
+
+    @media screen and (max-width: 640px) { table.tbl { display: block; overflow-x: auto; } }
+    @media print {
+      :root {
+        --bg:        #ffffff;
+        --bg-2:      #f6f7f9;
+        --surface:   #ffffff;
+        --rule:      #c9ced6;
+        --rule-soft: #e3e6ea;
+        --text-hi:   #000000;
+        --text:      #1c2024;
+        --text-mid:  #4a5058;
+        --text-dim:  #5c636b;
+        --accent:    #0f7c74;
+        --ok:        #17794f;
+        --warn:      #8a5d05;
+        --alert:     #b0263a;
+        --tron:      #1c7f5f;
+        --eth:       #1f5fa0;
+      }
+      html, body { background: #fff !important; }
+      body {
+        font-size: 10.2pt; line-height: 1.5; color: #1c2024;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      .doc { max-width: none; padding: 0; }
+
+      /* Screen furniture has no meaning on paper. */
+      .toolbar { display: none !important; }
+
+      .cover { padding-top: 0; border-bottom: 2px solid #000; }
+      .cover h1 { font-size: 30pt; }
+      .cover-lede { font-size: 11pt; }
+      .cover-meta { grid-template-columns: repeat(2, 1fr); }
+
+      .sec { margin-bottom: 22pt; }
+      .sec h2 { font-size: 10pt; border-bottom: 1.2pt solid #000; color: #000; }
+      .sec h3 { font-size: 9.5pt; color: #333; }
+      .sec p  { max-width: none; orphans: 3; widows: 3; }
+
+      /* A heading stranded at the foot of a page reads as a labelling error. */
+      h2, h3 { break-after: avoid-page; page-break-after: avoid; }
+
+      .page-break { break-before: page; page-break-before: always; }
+      #read { break-before: auto; page-break-before: auto; }
+
+      .callout, .res-card, .ms, .fc, .brier-n, figure, table, .split-viz {
+        break-inside: avoid-page; page-break-inside: avoid;
+      }
+      tr, li { break-inside: avoid-page; page-break-inside: avoid; }
+      thead { display: table-header-group; }
+
+      .callout {
+        background: #f4f6f8 !important; border: 1pt solid #b9c0c8;
+        border-left: 3pt solid #0f7c74;
+      }
+      .callout.warn { background: #fdf7e8 !important; border-left-color: #8a5d05; }
+      .res-card, .ms, .fc, .brier-n { border: .8pt solid #c9ced6; background: #fff !important; }
+      .formula { background: #f6f7f9 !important; border: .8pt solid #c9ced6; font-size: 8.6pt; }
+      .tbl { font-size: 9pt; }
+      .tbl td { border-bottom: .5pt solid #e3e6ea; }
+      .tbl tr.hl td { background: #fdf3d8 !important; }
+
+      /* Chart marks need real ink weight — the screen's 5–12% fills vanish. */
+      .area     { fill-opacity: .16; }
+      .bd-low   { fill-opacity: .10; }
+      .bd-mod   { fill-opacity: .09; }
+      .bd-high  { fill-opacity: .10; }
+      .bd-sev   { fill-opacity: .16; }
+      .line     { stroke-width: 1.6; }
+      .grid     { stroke: #c9ced6; }
+      figcaption { font-size: 8.4pt; }
+
+      a { color: #0f7c74; text-decoration: none; }
+      code { color: #0f4f6b; }
+    }
+  </style>
+</head>
+<body>
+  <div class="doc">
+    <div class="toolbar">
+      <a href="../">Back to the monitor</a>
+      <button type="button" class="print-btn" onclick="window.print()">Print / save as PDF</button>
+    </div>
+    <!-- BRIEF_INJECT -->
+  </div>
+</body>
+</html>

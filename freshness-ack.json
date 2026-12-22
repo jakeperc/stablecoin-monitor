@@ -1,0 +1,4 @@
+{
+  "_comment": "Acknowledged known-stale items for the freshness workflow (scripts/check-freshness.js). Each entry: { \"item\": \"freeze_log\" | \"sdn\" | \"srpi_history\" | \"regulatory\" | \"build\", \"reason\": \"why it is stale and what will fix it\", \"expires\": \"YYYY-MM-DD\" }. An ack holds only until its expiry date; an expired or undated ack fails the check, so remove or renew it.",
+  "acks": []
+}
