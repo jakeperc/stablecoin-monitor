@@ -1,6 +1,6 @@
 # Stablecoin Monitor
 
-Static React dashboard. Live at [jakepercy.com/stablecoin-intel](https://jakepercy.com/stablecoin-intel/), which still serves an earlier build than this repository. The repository is `stablecoin-monitor` and the site slug is `stablecoin-intel`; browser-storage keys keep an older `regimeintel.` prefix. Node and esbuild produce the multi-file `dist/` artifact; there is no server process on the host.
+Static React dashboard. Live at [stablecoin-intel.jakepercy.com](https://stablecoin-intel.jakepercy.com/). The repository is `stablecoin-monitor` and the site slug is `stablecoin-intel`; browser-storage keys keep an older `regimeintel.` prefix. Node and esbuild produce the multi-file `dist/` artifact; there is no server process on the host.
 
 The live browser calls and the dated research snapshots serve different purposes. A browser failure must leave a dated snapshot or an explicit unavailable state, never an invented current figure.
 
@@ -72,7 +72,7 @@ Reserve attestations (`data/reserves.json`), legislative explanation (`data/regu
 
 ## Build and deploy
 
-**Not switched on yet:** the site is due to move to **GitHub Pages** at `stablecoin-intel.jakepercy.com`. Until then that address does not open, the `pages` and `freshness` workflows are off, and a merge or data refresh here does not change the live site. Steps 2, 4 and 5 describe the setup after the move.
+The site is served by **GitHub Pages** at [stablecoin-intel.jakepercy.com](https://stablecoin-intel.jakepercy.com/). Nothing is uploaded by hand.
 
 1. **Before a change lands:** run `npm run verify` and `npm test`. `npm test` is `npm run build`, then `npm run verify:llms`, which checks `dist/llms.txt` and the page surfaces that point to it, then the offline unit tests. Resolve any verification failure, or document a source outage and keep the dated fallback. Preview `dist/` locally with `start.bat`, and inspect `dist/index.html`, `dist/llms.txt`, `dist/js/app.js`, `dist/css/styles.css`, `dist/data/screening.json`, and the `srpi/`, `calibration/`, and `brief/` pages.
 2. **Deploy** (`.github/workflows/pages.yml`): a push to `main` that touches code or data runs the Pages workflow, which installs with `npm ci`, runs `npm test`, builds, and publishes `dist/` (including its `data/`, `robots.txt`, `sitemap.xml`, and `llms.txt`). Pull requests run the same install, test and build without deploying (`ci.yml`).
