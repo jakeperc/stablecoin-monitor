@@ -1,11 +1,11 @@
 {
-  "_comment": "Build-time snapshot of USDT freezes (Tether AddedBlackList events) on Ethereum + Tron, derived from freeze-ledger v2026.12.25 (data/freeze_events.csv, sha256 68c516b3732ab9a30090958c86067a7cde59266c1f34999c0be51862bf9ac6c4); the window ends at that release's index run, 2026-12-25T10:26:29.000Z. SRPI input #3 at v1.1. Headline figures are COMBINED; per-chain splits under chains{}. Each event is an address's first freeze in the trailing 375 days, kept if inside the trailing 365; unfreezes and destroys are not tracked. events[] is stripped from the browser payload by scripts/build.js.",
-  "as_of": "2026-12-25",
+  "_comment": "Build-time snapshot of USDT freezes (Tether AddedBlackList events) on Ethereum + Tron, derived from freeze-ledger v2026.12.26 (data/freeze_events.csv, sha256 68c516b3732ab9a30090958c86067a7cde59266c1f34999c0be51862bf9ac6c4); the window ends at that release's index run, 2026-12-26T09:53:47.000Z. SRPI input #3 at v1.1. Headline figures are COMBINED; per-chain splits under chains{}. Each event is an address's first freeze in the trailing 375 days, kept if inside the trailing 365; unfreezes and destroys are not tracked. events[] is stripped from the browser payload by scripts/build.js.",
+  "as_of": "2026-12-26",
   "input_version": "v1.1",
   "transition_on": "2026-07-29",
   "scope": "ethereum+tron",
   "window_days": 365,
-  "added_30d": 488,
+  "added_30d": 476,
   "baseline_30d": 417.78,
   "total_365d": 5083,
   "monthly": [
@@ -91,15 +91,15 @@
   "chains": {
     "ethereum": {
       "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-      "source": "https://github.com/jakeperc/freeze-ledger/blob/v2026.12.25/data/freeze_events.csv (tether USDT freeze rows, chain ethereum; Tether AddedBlackList)",
-      "added_30d": 78,
+      "source": "https://github.com/jakeperc/freeze-ledger/blob/v2026.12.26/data/freeze_events.csv (tether USDT freeze rows, chain ethereum; Tether AddedBlackList)",
+      "added_30d": 77,
       "baseline_30d": 54.66,
       "total_365d": 665
     },
     "tron": {
       "contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
-      "source": "https://github.com/jakeperc/freeze-ledger/blob/v2026.12.25/data/freeze_events.csv (tether USDT freeze rows, chain tron; Tether AddedBlackList)",
-      "added_30d": 410,
+      "source": "https://github.com/jakeperc/freeze-ledger/blob/v2026.12.26/data/freeze_events.csv (tether USDT freeze rows, chain tron; Tether AddedBlackList)",
+      "added_30d": 399,
       "baseline_30d": 363.12,
       "total_365d": 4418
     }
