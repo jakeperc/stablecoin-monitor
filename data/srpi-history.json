@@ -1,81 +1,9 @@
 {
   "_comment": "Reconstructed v0 SRPI history from primary sources (CoinGecko 00:00 UTC daily USDT/USDC marks + date-bounded OFAC Federal Register counts), via the exact published v0 formula in scripts/lib/srpi-core.js. recon:true points are re-derivable (scripts/verify-history.js) and predate the v1 marker. The current UTC day is excluded until its 00:00 mark settles. Not back-revised.",
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-28",
   "formula": "v0",
   "days": 90,
   "points": [
-    {
-      "d": "2026-09-23",
-      "v": 32,
-      "ver": "v0",
-      "recon": true,
-      "in": {
-        "c90": 53,
-        "c730": 355,
-        "usdt": 0.9998425,
-        "usdc": 0.99987019
-      }
-    },
-    {
-      "d": "2026-09-24",
-      "v": 31,
-      "ver": "v0",
-      "recon": true,
-      "in": {
-        "c90": 52,
-        "c730": 355,
-        "usdt": 0.99982757,
-        "usdc": 0.99985518
-      }
-    },
-    {
-      "d": "2026-09-25",
-      "v": 34,
-      "ver": "v0",
-      "recon": true,
-      "in": {
-        "c90": 54,
-        "c730": 355,
-        "usdt": 0.99969385,
-        "usdc": 0.99981742
-      }
-    },
-    {
-      "d": "2026-09-26",
-      "v": 33,
-      "ver": "v0",
-      "recon": true,
-      "in": {
-        "c90": 54,
-        "c730": 352,
-        "usdt": 0.99984236,
-        "usdc": 0.99991621
-      }
-    },
-    {
-      "d": "2026-09-27",
-      "v": 32,
-      "ver": "v0",
-      "recon": true,
-      "in": {
-        "c90": 53,
-        "c730": 352,
-        "usdt": 0.99983514,
-        "usdc": 0.99988129
-      }
-    },
-    {
-      "d": "2026-09-28",
-      "v": 32,
-      "ver": "v0",
-      "recon": true,
-      "in": {
-        "c90": 52,
-        "c730": 352,
-        "usdt": 0.99975488,
-        "usdc": 0.99982588
-      }
-    },
     {
       "d": "2026-09-29",
       "v": 31,
@@ -1082,6 +1010,78 @@
         "c730": 347,
         "usdt": 0.99963885,
         "usdc": 0.99982402
+      }
+    },
+    {
+      "d": "2026-12-22",
+      "v": 40,
+      "ver": "v0",
+      "recon": true,
+      "in": {
+        "c90": 57,
+        "c730": 348,
+        "usdt": 0.99927805,
+        "usdc": 0.99969529
+      }
+    },
+    {
+      "d": "2026-12-23",
+      "v": 43,
+      "ver": "v0",
+      "recon": true,
+      "in": {
+        "c90": 57,
+        "c730": 345,
+        "usdt": 0.99906293,
+        "usdc": 0.99952621
+      }
+    },
+    {
+      "d": "2026-12-24",
+      "v": 41,
+      "ver": "v0",
+      "recon": true,
+      "in": {
+        "c90": 55,
+        "c730": 345,
+        "usdt": 0.99913912,
+        "usdc": 0.99963116
+      }
+    },
+    {
+      "d": "2026-12-25",
+      "v": 37,
+      "ver": "v0",
+      "recon": true,
+      "in": {
+        "c90": 55,
+        "c730": 345,
+        "usdt": 0.9995815,
+        "usdc": 0.99979611
+      }
+    },
+    {
+      "d": "2026-12-26",
+      "v": 37,
+      "ver": "v0",
+      "recon": true,
+      "in": {
+        "c90": 55,
+        "c730": 345,
+        "usdt": 0.99949718,
+        "usdc": 0.99979117
+      }
+    },
+    {
+      "d": "2026-12-27",
+      "v": 40,
+      "ver": "v0",
+      "recon": true,
+      "in": {
+        "c90": 55,
+        "c730": 344,
+        "usdt": 0.99924308,
+        "usdc": 0.99961937
       }
     }
   ]
