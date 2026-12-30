@@ -1,19 +1,19 @@
 {
-  "_comment": "Build-time snapshot of USDT freezes (Tether AddedBlackList events) on Ethereum + Tron, derived from freeze-ledger v2026.12.29 (data/freeze_events.csv, sha256 076e1696c8a5ca1c92171d292ea7d80c08f61f15903f9cfa8c66cd70faa59894); the window ends at that release's index run, 2026-12-29T10:54:53.000Z. SRPI input #3 at v1.1. Headline figures are COMBINED; per-chain splits under chains{}. Each event is an address's first freeze in the trailing 375 days, kept if inside the trailing 365; unfreezes and destroys are not tracked. events[] is stripped from the browser payload by scripts/build.js.",
-  "as_of": "2026-12-29",
+  "_comment": "Build-time snapshot of USDT freezes (Tether AddedBlackList events) on Ethereum + Tron, derived from freeze-ledger v2026.12.30 (data/freeze_events.csv, sha256 26594218b3c70a8614bd2804ecfa5424a61390f58968fb058e6ce074d8347da8); the window ends at that release's index run, 2026-12-30T10:41:36.000Z. SRPI input #3 at v1.1. Headline figures are COMBINED; per-chain splits under chains{}. Each event is an address's first freeze in the trailing 375 days, kept if inside the trailing 365; unfreezes and destroys are not tracked. events[] is stripped from the browser payload by scripts/build.js.",
+  "as_of": "2026-12-30",
   "input_version": "v1.1",
   "transition_on": "2026-07-29",
   "scope": "ethereum+tron",
   "window_days": 365,
-  "added_30d": 370,
-  "baseline_30d": 419.1,
-  "total_365d": 5099,
+  "added_30d": 385,
+  "baseline_30d": 419.84,
+  "total_365d": 5108,
   "monthly": [
     {
       "ym": "2025-12",
-      "n": 13,
-      "eth": 3,
-      "tron": 10
+      "n": 7,
+      "eth": 1,
+      "tron": 6
     },
     {
       "ym": "2026-01",
@@ -83,64 +83,28 @@
     },
     {
       "ym": "2026-12",
-      "n": 364,
-      "eth": 67,
-      "tron": 297
+      "n": 379,
+      "eth": 69,
+      "tron": 310
     }
   ],
   "chains": {
     "ethereum": {
       "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
-      "source": "https://github.com/jakeperc/freeze-ledger/blob/v2026.12.29/data/freeze_events.csv (tether USDT freeze rows, chain ethereum; Tether AddedBlackList)",
-      "added_30d": 69,
+      "source": "https://github.com/jakeperc/freeze-ledger/blob/v2026.12.30/data/freeze_events.csv (tether USDT freeze rows, chain ethereum; Tether AddedBlackList)",
+      "added_30d": 71,
       "baseline_30d": 54.58,
       "total_365d": 664
     },
     "tron": {
       "contract": "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t",
-      "source": "https://github.com/jakeperc/freeze-ledger/blob/v2026.12.29/data/freeze_events.csv (tether USDT freeze rows, chain tron; Tether AddedBlackList)",
-      "added_30d": 301,
-      "baseline_30d": 364.52,
-      "total_365d": 4435
+      "source": "https://github.com/jakeperc/freeze-ledger/blob/v2026.12.30/data/freeze_events.csv (tether USDT freeze rows, chain tron; Tether AddedBlackList)",
+      "added_30d": 314,
+      "baseline_30d": 365.26,
+      "total_365d": 4444
     }
   },
   "events": [
-    {
-      "chain": "tron",
-      "address": "0xf030f551ff821f269c8ae4f5f2e62657e518e7e4",
-      "ts": 1767042750,
-      "date": "2025-12-29"
-    },
-    {
-      "chain": "tron",
-      "address": "0x616a9a5d745abc1daaac753540fe33dce5025558",
-      "ts": 1767042756,
-      "date": "2025-12-29"
-    },
-    {
-      "chain": "tron",
-      "address": "0x3b9a51fc5eff3b4364f3aab5dcea15ff0d098c0e",
-      "ts": 1767042756,
-      "date": "2025-12-29"
-    },
-    {
-      "chain": "tron",
-      "address": "0x693c73370d7aeed0b91bcd9e9903055b1b2feb7b",
-      "ts": 1767042759,
-      "date": "2025-12-29"
-    },
-    {
-      "chain": "ethereum",
-      "address": "0x950a107858524427ea5baadd626060804e1a5314",
-      "ts": 1767042887,
-      "date": "2025-12-29"
-    },
-    {
-      "chain": "ethereum",
-      "address": "0x95f5cec195b5781e09b9bae0731c7d4704bffe4d",
-      "ts": 1767042911,
-      "date": "2025-12-29"
-    },
     {
       "chain": "tron",
       "address": "0xba59f197ee7375eea23fe14fe6196750bd2c67f5",
@@ -30698,6 +30662,96 @@
       "address": "0xe9379a6a9e1f733270acc0ad7adfad9ec077b6a4",
       "ts": 1798505391,
       "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0xf7df6d8b4501a3c4a9fddd2c3ef8980f8bd02157",
+      "ts": 1798562352,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0x0ea3a942413be28bc1e9e52c7f5b04d891363a65",
+      "ts": 1798562355,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0x3adcb2c129a5f8443e59e5d91eb82470f5b0ef51",
+      "ts": 1798562358,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0xb757c4779078b967375a5a652c611667098620ef",
+      "ts": 1798562361,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0x795f4c18c9c32c5c86083151a322cbc69533c645",
+      "ts": 1798562364,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0x0f80ac8f0f8d6f3989862e22870d9fa4c8d16948",
+      "ts": 1798562553,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0xa41cc3dfb9264ec1509ee18a2372557f6a6d5bfc",
+      "ts": 1798562553,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0x2fdaa0c47590c386d1b22a086f2532f2bf438a1f",
+      "ts": 1798562553,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0x0649e18c5064b54630da59dca2a5a3f362aa9d9f",
+      "ts": 1798562553,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0xa9d624a654f2530a7e3231959de9d5d35e4b1d8a",
+      "ts": 1798562553,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0x9877ee0e6f05d194ff86176dcab19cc0ee162a28",
+      "ts": 1798562553,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0xa467cbbc85893680e05c941828809405f8d949b0",
+      "ts": 1798562553,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "ethereum",
+      "address": "0x8a7786cdc1995bba1c4a10d957af861c1e0b43d3",
+      "ts": 1798562735,
+      "date": "2026-12-29"
+    },
+    {
+      "chain": "tron",
+      "address": "0xe56fc1d776afe71ca8a882aa2dfc9f198d5fee3f",
+      "ts": 1798590486,
+      "date": "2026-12-30"
+    },
+    {
+      "chain": "ethereum",
+      "address": "0xccf942db1e874f898da7872a7a824ca67b4dd03f",
+      "ts": 1798590563,
+      "date": "2026-12-30"
     }
   ]
 }
