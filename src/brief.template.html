@@ -126,20 +126,18 @@
     /* ── callouts ──────────────────────────────────────────── */
     .callout {
       border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
-      background: color-mix(in srgb, var(--accent) 7%, transparent);
-      border-left: 3px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
       border-radius: 8px; padding: 14px 16px; margin: 16px 0; font-size: 14px;
     }
     .callout.warn {
       border-color: color-mix(in srgb, var(--warn) 26%, transparent);
-      background: color-mix(in srgb, var(--warn) 7%, transparent);
-      border-left-color: var(--warn);
+      background: color-mix(in srgb, var(--warn) 10%, transparent);
     }
     .caveat { font-size: 13px; color: var(--text-dim); border-top: 1px solid var(--rule); padding-top: 12px; }
     .watch { list-style: none; margin-left: 0 !important; }
     .watch li {
-      font-size: 14px; padding: 8px 0 8px 14px;
-      border-left: 2px solid color-mix(in srgb, var(--accent) 40%, transparent); margin-bottom: 6px;
+      font-size: 14px; padding: 8px 12px; margin-bottom: 6px;
+      background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 6px;
     }
 
     /* ── tables ────────────────────────────────────────────── */
@@ -254,8 +252,8 @@
     .fc-claim { font-size: 14px; color: var(--text-hi); margin-bottom: 8px; }
     .fc-falsify {
       font-size: 13.5px; color: var(--text-mid); line-height: 1.55;
-      border-left: 2px solid color-mix(in srgb, var(--alert) 40%, transparent);
-      padding-left: 10px; margin-bottom: 8px;
+      background: color-mix(in srgb, var(--alert) 8%, transparent); border-radius: 6px;
+      padding: 8px 10px; margin-bottom: 8px;
     }
 
     .doc-foot {
@@ -343,10 +341,9 @@
       thead { display: table-header-group; }
 
       .callout {
-        background: #f4f6f8 !important; border: 1pt solid #b9c0c8;
-        border-left: 3pt solid #0f7c74;
+        background: #eef5f4 !important; border: 1pt solid #b9c0c8;
       }
-      .callout.warn { background: #fdf7e8 !important; border-left-color: #8a5d05; }
+      .callout.warn { background: #fdf7e8 !important; }
       .res-card, .ms, .fc, .brier-n { border: .8pt solid #c9ced6; background: #fff !important; }
       .formula { background: #f6f7f9 !important; border: .8pt solid #c9ced6; font-size: 8.6pt; }
       .tbl { font-size: 9pt; }
