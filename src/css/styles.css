@@ -36,9 +36,9 @@ main:focus, h2:focus { outline: 0; }
 .rail .v:hover { color: #fff; }
 .rail .v[aria-current] { background: var(--up); color: #fff; }
 .subs { list-style: none; padding: 4px 0 10px; margin-left: 12px; }
-.subs a { display: block; padding: 5px 12px; font-size: 14.5px; color: var(--mid); border-left: 2px solid var(--line); text-decoration: none; }
+.subs a { display: block; padding: 5px 12px; font-size: 14.5px; color: var(--mid); border-radius: 6px; text-decoration: none; }
 .subs a:hover { color: #fff; }
-.subs a.on { color: #fff; border-color: var(--blue); }
+.subs a.on { color: #fff; background: color-mix(in srgb, var(--blue) 18%, transparent); }
 main { min-width: 0; padding: 0 36px 40px; }
 main > * { max-width: 1360px; margin-inline: auto; }
 .end { border-top: 1px solid var(--line); padding-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 36px; font-size: 14.5px; color: var(--mid); }
